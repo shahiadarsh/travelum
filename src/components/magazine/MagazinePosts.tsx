@@ -74,7 +74,7 @@ export const MagazinePostCard: React.FC<MagazinePostCardProps> = ({
             <div className="overflow-hidden w-fit">
               <Image
                 alt={title}
-                className={`object-cover transition-transform duration-700 ease-out -translate-x-1 scale-[1.0] hover:translate-x- w-full aspect-square ${isSharing ? "blur-sm" : ""}`}
+                className={`object-cover transition-transform duration-700 ease-out -translate-x-1 scale-[1.0] hover:translate-x-1 w-full aspect-[210/297] ${isSharing ? "blur-sm" : ""}`}
                 fill
                 priority
                 src={imageUrl || "/placeholder.svg"}
