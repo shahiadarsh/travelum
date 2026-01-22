@@ -1,0 +1,153 @@
+/* Blog Content Styling */
+.blog-content {
+  line-height: 1.8;
+  font-size: 1.1rem;
+}
+
+.blog-content p {
+  margin-bottom: 1.5rem;
+  line-height: 1.8;
+}
+
+.blog-content h1,
+.blog-content h2,
+.blog-content h3,
+.blog-content h4,
+.blog-content h5,
+.blog-content h6 {
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.blog-content h1 {
+  font-size: 2.5rem;
+}
+
+.blog-content h2 {
+  font-size: 2rem;
+}
+
+.blog-content h3 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.blog-content img {
+  max-width: 100%;
+  height: auto;
+  margin: 2rem 0;
+  border-radius: 8px;
+}
+
+.blog-content blockquote {
+  border-left: 4px solid #d6986a;
+  padding-left: 1.5rem;
+  margin: 2rem 0;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: #374151;
+}
+
+.blog-content ul,
+.blog-content ol {
+  margin: 1.5rem 0;
+  padding-left: 2rem;
+}
+
+.blog-content ul {
+  list-style-type: disc !important;
+}
+
+.blog-content ol {
+  list-style-type: decimal !important;
+}
+
+.blog-content li {
+  margin-bottom: 0.5rem;
+  display: list-item !important;
+}
+
+.blog-content a {
+  color: #d6986a;
+  text-decoration: underline;
+}
+
+.blog-content a:hover {
+  color: #b8804a;
+}
+
+/* Line breaks */
+.blog-content br {
+  display: block;
+  content: "";
+  margin-top: 0.5rem;
+}
+
+.blog-content p {
+  white-space: pre-line;
+}
+
+/* Nested Lists */
+.blog-content ul ul,
+.blog-content ol ol,
+.blog-content ul ol,
+.blog-content ol ul {
+  margin-top: 0.5rem;
+  margin-left: 1rem;
+  list-style-type: circle !important;
+}
+
+/* Tables */
+.blog-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 2rem 0;
+  overflow-x: auto;
+}
+
+.blog-content th,
+.blog-content td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+.blog-content th {
+  background-color: #f4f4f4;
+  font-weight: bold;
+}
+
+.blog-content tr:nth-child(even) {
+  background-color: #f9f9f9;
+}
+
+.blog-content tr:hover {
+  background-color: #f1f1f1;
+}
+
+.blog-content .table-wrapper {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.blog-content * {
+  font-family: "Inter", sans-serif;
+}
+
+/* Preserve inline styles from backend */
+.blog-content span[style] {
+  /* Allow inline styles to take precedence */
+}
+
+/* Hide scrollbar */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}

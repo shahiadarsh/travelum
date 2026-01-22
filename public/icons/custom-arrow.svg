@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="100" height="70" viewBox="0 0 100 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M100 35H10" stroke="black" stroke-width="2"/>
+  <path d="M35 1C20 12 10 23 1 35C10 47 20 58 35 69" stroke="black" stroke-width="2" fill="none"/>
+</svg></qodoArtifact>
+
+
+
+
+Here's how you can use this custom arrow in your React components:
