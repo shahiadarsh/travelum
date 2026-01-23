@@ -74,7 +74,7 @@ const MainPostCard: React.FC<MainPostCardProps> = ({
           className="object-cover transition-transform duration-700 ease-out -translate-x-1 scale-[1.0] hover:translate-x-1 w-full h-full"
           height={1000}
           priority
-          src={imageUrl}
+          src={imageUrl || "/placeholder.svg"}
           style={{ aspectRatio: "1/1.4" }}
           width={1000}
         />
