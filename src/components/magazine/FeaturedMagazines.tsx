@@ -256,22 +256,32 @@ const FeaturedMagazines: React.FC = () => {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    axiosInstance
-      .get("/public/magazines", { cache: false })
-      .then(({ data }) => {
-        const featured = data.data.filter(
-          (magazine: TMagazine) => magazine.isFeatured === true
+    const fetchFeatured = async () => {
+      try {
+        // First try to get featured magazines
+        const { data: featuredData } = await axiosInstance.get(
+          "/public/magazines?isFeatured=true&limit=3",
+          { cache: false }
         );
 
-        // If no featured magazines, show first 2 magazines
-        setFeaturedMagazines(
-          featured.length > 0 ? featured : data.data.slice(0, 3)
-        );
-      })
-      .catch(console.error)
-      .finally(() => {
+        if (featuredData.data && featuredData.data.length > 0) {
+          setFeaturedMagazines(featuredData.data);
+        } else {
+          // Fallback to latest magazines
+          const { data: latestData } = await axiosInstance.get(
+            "/public/magazines?limit=3",
+            { cache: false }
+          );
+          setFeaturedMagazines(latestData.data);
+        }
+      } catch (error) {
+        console.error("Error fetching featured magazines:", error);
+      } finally {
         setLoading(false);
-      });
+      }
+    };
+
+    fetchFeatured();
   }, []);
 
   if (loading) {

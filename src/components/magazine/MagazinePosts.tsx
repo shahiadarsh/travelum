@@ -306,7 +306,7 @@ const MagazinePosts: React.FC = () => {
 
   useEffect(() => {
     axiosInstance
-      .get("/public/magazines")
+      .get("/public/magazines?limit=12")
       .then(({ data }) => {
         setMagazines(data.data);
       })

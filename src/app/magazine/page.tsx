@@ -23,7 +23,7 @@ export default function EnhancedMagazineLayout() {
   useEffect(() => {
     const fetchLatestMagazine = async () => {
       try {
-        const { data } = await axiosInstance.get("/public/magazines");
+        const { data } = await axiosInstance.get("/public/magazines?limit=1");
         if (data.success && data.data.length > 0) {
           // Get the latest magazine (first one in the array)
           setLatestMagazine(data.data[0].slug);
