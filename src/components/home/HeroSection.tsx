@@ -62,7 +62,7 @@ const HeroSection: React.FC<HeroSectionProps> = ({ pinnedBlogs = [] }) => {
           else suffix = "th";
           return `${month.toUpperCase()} ${day}${suffix}`;
         })(),
-        image: blog.thumbnail?.replace(".com//", ".com/") || "/placeholder1.svg",
+        image: blog.thumbnail || "/placeholder1.svg",
         slideNumber: `${String(index + 1).padStart(2, "0")}/${String(pinnedBlogs.length).padStart(2, "0")}`,
         slug: blog.slug,
       }))
