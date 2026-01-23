@@ -304,7 +304,7 @@ const FeaturedMagazines: React.FC = () => {
             category={magazine.category}
             description={magazine.description}
             href={`/magazine/${magazine.slug}`}
-            imageUrl={magazine.thumbnail}
+            imageUrl={magazine.thumbnail?.replace(".com//", ".com/")}
             key={magazine.slug}
             title={magazine.title}
           />

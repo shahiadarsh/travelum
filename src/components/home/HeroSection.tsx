@@ -49,46 +49,46 @@ const HeroSection: React.FC<HeroSectionProps> = ({ pinnedBlogs = [] }) => {
   const slides: SlideData[] =
     pinnedBlogs.length > 0
       ? pinnedBlogs.map((blog, index) => ({
-          id: blog._id,
-          title: blog.title,
-          subtitle: (() => {
-            const date = new Date(blog.createdAt);
-            const day = date.getDate();
-            const month = date.toLocaleDateString("en-US", { month: "short" });
-            let suffix: any;
-            if (day % 10 === 1 && day % 100 !== 11) suffix = "st";
-            else if (day % 10 === 2 && day % 100 !== 12) suffix = "nd";
-            else if (day % 10 === 3 && day % 100 !== 13) suffix = "rd";
-            else suffix = "th";
-            return `${month.toUpperCase()} ${day}${suffix}`;
-          })(),
-          image: blog.thumbnail || "/placeholder1.svg",
-          slideNumber: `${String(index + 1).padStart(2, "0")}/${String(pinnedBlogs.length).padStart(2, "0")}`,
-          slug: blog.slug,
-        }))
+        id: blog._id,
+        title: blog.title,
+        subtitle: (() => {
+          const date = new Date(blog.createdAt);
+          const day = date.getDate();
+          const month = date.toLocaleDateString("en-US", { month: "short" });
+          let suffix: any;
+          if (day % 10 === 1 && day % 100 !== 11) suffix = "st";
+          else if (day % 10 === 2 && day % 100 !== 12) suffix = "nd";
+          else if (day % 10 === 3 && day % 100 !== 13) suffix = "rd";
+          else suffix = "th";
+          return `${month.toUpperCase()} ${day}${suffix}`;
+        })(),
+        image: blog.thumbnail?.replace(".com//", ".com/") || "/placeholder1.svg",
+        slideNumber: `${String(index + 1).padStart(2, "0")}/${String(pinnedBlogs.length).padStart(2, "0")}`,
+        slug: blog.slug,
+      }))
       : [
-          {
-            id: "1",
-            title: "Discover New Destinations",
-            subtitle: "JAN 15th",
-            image: "/placeholder1.svg",
-            slideNumber: "01/03",
-          },
-          {
-            id: "2",
-            title: "Explore Travel Inspirations",
-            subtitle: "FEB 20th",
-            image: "/placeholder2.svg",
-            slideNumber: "02/03",
-          },
-          {
-            id: "3",
-            title: "Plan Your Dream Journey",
-            subtitle: "MAR 25th",
-            image: "/placeholder3.svg",
-            slideNumber: "03/03",
-          },
-        ];
+        {
+          id: "1",
+          title: "Discover New Destinations",
+          subtitle: "JAN 15th",
+          image: "/placeholder1.svg",
+          slideNumber: "01/03",
+        },
+        {
+          id: "2",
+          title: "Explore Travel Inspirations",
+          subtitle: "FEB 20th",
+          image: "/placeholder2.svg",
+          slideNumber: "02/03",
+        },
+        {
+          id: "3",
+          title: "Plan Your Dream Journey",
+          subtitle: "MAR 25th",
+          image: "/placeholder3.svg",
+          slideNumber: "03/03",
+        },
+      ];
   const [currentSlide, setCurrentSlide] = useState(0);
   const [direction, setDirection] = useState<"next" | "prev">("next");
   const [touchStart, setTouchStart] = useState<number | null>(null);
