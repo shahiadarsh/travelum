@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
         hostname: "travelum-dev.s3.amazonaws.com",
         pathname: "/**",
       },
+      {
+        protocol: "https",
+        hostname: "travelum-dev.s3.ap-south-1.amazonaws.com",
+        pathname: "/**",
+      },
     ],
   },
 };
