@@ -67,9 +67,8 @@ export const BlogPostCard: React.FC<BlogPostCardProps> = ({
           <div className="absolute inset-0 overflow-hidden">
             <Image
               alt={title}
-              className={`-translate-x-1 h-full w-full scale-[1.05] object-cover transition-transform duration-700 ease-out hover:translate-x-1 ${
-                isSharing ? "blur-sm" : ""
-              }`}
+              className={`-translate-x-1 h-full w-full scale-[1.05] object-cover transition-transform duration-700 ease-out hover:translate-x-1 ${isSharing ? "blur-sm" : ""
+                }`}
               fill
               priority
               sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 400px"
@@ -181,7 +180,9 @@ const BlogPosts: React.FC<BlogPostsProps> = ({ limit, showViewAll = true }) => {
   const [blogs, setBlogs] = useState<Omit<TBlog, "content">[]>([]);
   const fetchBlogs = async () => {
     try {
-      const { data } = await axiosInstance.get("/public/blogs");
+      const { data } = await axiosInstance.get(
+        `/public/blogs?limit=${limit || 9}`
+      );
       setBlogs(data.data);
     } catch (error) {
       console.log(error);
